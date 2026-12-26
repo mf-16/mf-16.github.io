@@ -10,9 +10,9 @@
   --default-font-family: "Space Mono", monospace;
 
   /* The big section titles scale with the screen, not with the content. */
-  --text-title: clamp(1rem, 13vw, 20rem);
+  --text-title: clamp(1rem, 16vw, 24rem);
   --text-title--line-height: 1.1;
-  --text-title--letter-spacing: 0.3vw;
+  --text-title--letter-spacing: -0.02em;
 }
 
 @layer base {
@@ -29,7 +29,7 @@
     }
   }
 
-  /* Everything is lowercase except the three section titles. */
+  /* The whole page is lowercase. */
   body {
     text-transform: lowercase;
   }
