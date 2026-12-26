@@ -53,7 +53,7 @@ const skills = [
 ];
 
 export const MySkillsSection = () => (
-  <Section id="skills" title="MY SKILLS">
+  <Section id="skills" title="SKILLS">
     <div className="mx-auto max-w-5xl">
       {skills.map(({ category, items }) => (
         <div

@@ -46,7 +46,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
 };
 
 export const MyProjectsSection = () => (
-  <Section id="projects" title="MY PROJECTS">
+  <Section id="projects" title="PROJECTS">
     <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((project) => (
         <ProjectCard key={project.title} project={project} />

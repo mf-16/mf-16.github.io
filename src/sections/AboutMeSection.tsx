@@ -36,8 +36,8 @@ const TextLink = ({
 );
 
 export const AboutMeSection = () => (
-  <Section id="about" title="ABOUT ME" headingLevel="h1">
-    {/* 65vw is the width of the title. */}
+  <Section id="about" title="ABOUT" headingLevel="h1">
+    {/* 65vw is the width of the PROJECTS title. */}
     <div className="mx-auto leading-relaxed md:w-[65vw] md:max-w-full">
       <p>
         Hi :), my name is Matthew and I am a software developer with a Bc. from
