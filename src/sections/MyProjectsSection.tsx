@@ -1,83 +1,56 @@
-import { Box, Card, CardContent, Chip, Typography } from "@mui/material";
-import { ReactNode } from "react";
+import { Icon } from "../components/Icon";
+import { Section } from "../components/Section";
+import { TagList } from "../components/TagList";
+import { projects, type Project } from "../data/projects";
 
-export type Project = {
-  id: number;
-  title: string;
-  description: string;
-  technologies: string[];
-  icon: ReactNode;
-};
+const ProjectCard = ({ project }: { project: Project }) => {
+  const { title, description, technologies, link } = project;
 
-export type MyProjectsSectionProps = {
-  projects: Project[];
-};
-
-const ProjectCard = ({ project }: { project: Project }) => (
-  <Card
-    key={project.id}
-    sx={{
-      height: "20rem",
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "space-between",
-      backgroundColor: "#334736",
-      outline: "2px solid white",
-      transition: "transform 0.3s ease, box-shadow 0.3s ease",
-      "&:hover": {
-        transform: "scale(1.05)",
-        boxShadow: "0px 4px 15px rgba(0, 0, 0, 0.3)",
-      },
-    }}
-  >
-    <CardContent
-      sx={{ display: "flex", flexDirection: "column", height: "100%" }}
+  return (
+    <li
+      className={`relative flex flex-col gap-4 rounded border-2 border-white p-5 ${
+        link
+          ? "transition duration-200 hover:border-mint hover:shadow-lg motion-safe:hover:-translate-y-1"
+          : ""
+      }`}
     >
-      <Box display="flex" justifyContent="space-between" alignItems="center">
-        <Typography variant="h5" sx={{ color: "white", fontWeight: "1000" }}>
-          {project.title}
-        </Typography>
-        {project.icon}
-      </Box>
+      <h3 className="text-xl font-bold text-white sm:text-2xl">
+        {link ? (
+          // The ::after covers the card, so all of it is clickable.
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="outline-none after:absolute after:inset-0 after:rounded focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-mint"
+          >
+            {title}
+          </a>
+        ) : (
+          title
+        )}
+      </h3>
+      <p className="text-sm">{description}</p>
+      <TagList tags={technologies} className="mt-auto pt-2 text-[0.8125rem]" />
+      {link ? (
+        <p className="flex items-center gap-2 text-sm text-white">
+          <Icon name={link.icon} />
+          {link.label}
+        </p>
+      ) : (
+        <p className="text-sm text-balance">
+          This is a private school project and cannot be shared
+        </p>
+      )}
+    </li>
+  );
+};
 
-      <Typography
-        variant="body2"
-        sx={{ color: "white", textAlign: "left", marginTop: "1rem", flex: "1" }}
-      >
-        {project.description}
-      </Typography>
-
-      <Box
-        mt={1}
-        display="flex"
-        justifyContent="center"
-        flexWrap="wrap"
-        sx={{ paddingTop: "1rem" }}
-      >
-        {project.technologies.map((tech, index) => (
-          <Chip key={index} label={tech} sx={{ margin: 0.5, color: "white" }} />
-        ))}
-      </Box>
-    </CardContent>
-  </Card>
-);
-
-export const MyProjectsSection = ({ projects }: MyProjectsSectionProps) => (
-  <section className="two">
-    <div className="abstract-heading">MY PROJECTS</div>
-    <div className="projects">
-      <Box
-        display="grid"
-        gridTemplateColumns="repeat(auto-fit, minmax(350px, 1fr))"
-        gap="2rem"
-        justifyContent="center"
-        alignItems="start"
-        sx={{ width: "90vw", margin: "auto" }}
-      >
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </Box>
-    </div>
-  </section>
+export const MyProjectsSection = () => (
+  <Section id="projects" title="MY PROJECTS">
+    <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <ProjectCard key={project.title} project={project} />
+      ))}
+    </ul>
+  </Section>
 );
