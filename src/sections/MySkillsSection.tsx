@@ -1,33 +1,69 @@
-import { Typography } from "@mui/material";
+import { Section } from "../components/Section";
+import { TagList } from "../components/TagList";
+
+const skills = [
+  {
+    category: "PROGRAMMING LANGUAGES",
+    items: ["C#", "Java", "JavaScript(Typescript)", "Python", "C", "Haskell"],
+  },
+  {
+    category: "FRONT END",
+    items: [
+      "HTML",
+      "CSS",
+      "React",
+      "ASP.NET (Razor Pages)",
+      "Swing",
+      "WinForms",
+    ],
+  },
+  {
+    category: "BACK END",
+    items: [
+      "ASP.NET Core",
+      ".NET Core",
+      "Express.js",
+      "Node.js",
+      "REST API",
+      "GraphQL",
+    ],
+  },
+  {
+    category: "DATABASE MANAGEMENT",
+    items: [
+      "PostgreSQL",
+      "Microsoft SQL Server",
+      "H2",
+      "Entity Framework",
+      "Prisma",
+    ],
+  },
+  {
+    category: "OTHERS",
+    items: [
+      "Git",
+      "GitHub",
+      "GitLab",
+      "GitLab CI",
+      "Docker",
+      "Azure Devops",
+      "Nginx",
+    ],
+  },
+];
 
 export const MySkillsSection = () => (
-  <section className="three">
-    <div className="abstract-heading">MY SKILLS</div>
-    <div className="skills-content">
-      <Typography variant="h5" component="h2" fontWeight={1000}>
-        PROGRAMMING LANGUAGES
-      </Typography>
-      <p> C#, Java, JavaScript(Typescript), Python, C, Haskell</p>
-
-      <Typography variant="h5" component="h2" fontWeight={1000}>
-        FRONT END
-      </Typography>
-      <p> HTML, CSS, React, ASP.NET (Razor Pages), Swing, WinForms</p>
-
-      <Typography variant="h5" component="h2" fontWeight={1000}>
-        BACK END
-      </Typography>
-      <p> ASP.NET Core, .NET Core, Express.js, Node.js, REST API, GraphQL</p>
-
-      <Typography variant="h5" component="h2" fontWeight={1000}>
-        DATABASE MANAGEMENT
-      </Typography>
-      <p> PostgreSQL, Microsoft SQL Server, H2, Entity Framework, Prisma </p>
-
-      <Typography variant="h5" component="h2" fontWeight={1000}>
-        OTHERS
-      </Typography>
-      <p> Git, GitHub, GitLab, GitLab CI, Docker, Azure Devops, Nginx</p>
+  <Section id="skills" title="MY SKILLS">
+    <div className="mx-auto max-w-5xl">
+      {skills.map(({ category, items }) => (
+        <div
+          key={category}
+          className="grid gap-x-8 gap-y-3 border-t border-white/20 py-5 last:border-b md:grid-cols-[17rem_1fr] md:items-center"
+        >
+          <h3 className="text-xl font-bold text-white">{category}</h3>
+          <TagList tags={items} className="text-[0.9375rem]" />
+        </div>
+      ))}
     </div>
-  </section>
+  </Section>
 );

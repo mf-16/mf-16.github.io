@@ -1,56 +1,41 @@
-:root {
-  font-family: "Space Mono", monospace;
-  font-style: normal;
-  line-height: 1.5;
-  font-weight: 400;
+@import "tailwindcss";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
+@theme {
+  --color-moss: #334736;
+  --color-moss-dark: #2a3b2d;
+  --color-mint: #a5d8cb;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #334736;
-}
+  --default-font-family: "Space Mono", monospace;
 
-a {
-  font-weight: 500;
-  color: #ffffff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #79aea3;
+  /* The big section titles scale with the screen, not with the content. */
+  --text-title: clamp(1rem, 13vw, 20rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: 0.3vw;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
+@layer base {
+  html {
+    background-color: var(--color-moss);
+    color: rgb(255 255 255 / 0.87);
+    color-scheme: dark;
+    scroll-padding-top: 3.5rem;
+  }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  /* Everything is lowercase except the three section titles. */
+  body {
+    text-transform: lowercase;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 4px;
+  }
 }

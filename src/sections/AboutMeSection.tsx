@@ -1,71 +1,76 @@
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import ArticleIcon from "@mui/icons-material/Article";
-import EmailIcon from "@mui/icons-material/Email";
+import type { ReactNode } from "react";
+import { Icon, type IconName } from "../components/Icon";
+import { Section } from "../components/Section";
 
-import { Box, Typography } from "@mui/material";
-import { IconLink } from "../components/IconLink";
+const contacts: { href: string; label: string; icon: IconName }[] = [
+  { href: "mailto:formanekmato@gmail.com", label: "Email", icon: "email" },
+  { href: "https://github.com/mf-16", label: "GitHub", icon: "github" },
+  {
+    href: "https://www.linkedin.com/in/matúš-formánek-ab547027a",
+    label: "LinkedIn",
+    icon: "linkedin",
+  },
+  { href: "/cv.pdf", label: "CV", icon: "article" },
+];
+
+/** Opens in a new tab, except for email links, which would leave it blank. */
+const newTab = (href: string) =>
+  href.startsWith("mailto:")
+    ? {}
+    : { target: "_blank", rel: "noopener noreferrer" };
+
+const TextLink = ({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}) => (
+  <a
+    href={href}
+    {...newTab(href)}
+    className="font-bold text-white underline underline-offset-4 transition-colors hover:text-mint"
+  >
+    {children}
+  </a>
+);
 
 export const AboutMeSection = () => (
-  <section className="one">
-    <div className="abstract-heading">ABOUT ME</div>
-    <div className="about-me-content">
-      <p className="about">
+  <Section id="about" title="ABOUT ME" headingLevel="h1">
+    {/* 65vw is the width of the title. */}
+    <div className="mx-auto leading-relaxed md:w-[65vw] md:max-w-full">
+      <p>
         Hi :), my name is Matthew and I am a software developer with a Bc. from
         Masaryk University in{" "}
-        <a
-          href="https://www.fi.muni.cz/admission/bc/programming-and-development.html.cs"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ fontWeight: "bold", textDecoration: "none" }}
-        >
+        <TextLink href="https://www.fi.muni.cz/admission/bc/programming-and-development.html.cs">
           Programming and Application Development
-        </a>
+        </TextLink>
         . Currently, I'm studying{" "}
-        <a
-          href="https://www.fi.muni.cz/admission/mgr/software-engineering.html.cs"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ fontWeight: "bold", textDecoration: "none" }}
-        >
+        <TextLink href="https://www.fi.muni.cz/admission/mgr/software-engineering.html.cs">
           Software Systems Design and Development
-        </a>{" "}
+        </TextLink>{" "}
         at Masaryk University. I am passionate about open source and a Liverpool
         FC fan (here is my{" "}
-        <a
-          href="https://fantasy.premierleague.com/entry/7602821/history"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ fontWeight: "bold", textDecoration: "none" }}
-        >
+        <TextLink href="https://fantasy.premierleague.com/entry/7602821/history">
           FPL
-        </a>
+        </TextLink>
         ). I enjoy sports like football, running, basketball, darts, and I like
         to listen to music, mainly hip-hop and EDM.
       </p>
-      <Typography className="signature">@2024 mf-16</Typography>
-      <Box className="icons">
-        <IconLink
-          href="mailto:formanekmato@gmail.com"
-          label="Email"
-          icon={<EmailIcon />}
-        />
-        <IconLink
-          href="https://github.com/mf-16"
-          label="GitHub"
-          icon={<GitHubIcon />}
-        />
-        <IconLink
-          href="https://www.linkedin.com/in/matúš-formánek-ab547027a"
-          label="LinkedIn"
-          icon={<LinkedInIcon />}
-        />
-        <IconLink
-          href="https:/my-cv-is-not-here-yet.com"
-          label="CV"
-          icon={<ArticleIcon />}
-        />
-      </Box>
+      <ul className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-2">
+        {contacts.map(({ href, label, icon }) => (
+          <li key={href}>
+            <a
+              href={href}
+              {...newTab(href)}
+              className="flex items-center gap-2 py-2 text-white transition-colors hover:text-mint"
+            >
+              <Icon name={icon} />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
-  </section>
+  </Section>
 );
