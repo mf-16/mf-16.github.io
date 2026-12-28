@@ -31,7 +31,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
   return (
     <li
-      className={`group relative flex flex-col gap-4 rounded border-2 border-white p-5 md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:mx-auto md:max-lg:last:odd:w-[calc((100%-1.5rem)/2)] ${
+      className={`group relative flex flex-col gap-4 rounded border-2 border-white p-5 wrap-anywhere md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:mx-auto md:max-lg:last:odd:w-[calc((100%-1.5rem)/2)] ${
         link
           ? "transition-[scale] duration-150 motion-safe:active:scale-97"
           : ""
