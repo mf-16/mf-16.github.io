@@ -36,7 +36,7 @@ export const projects: Project[] = [
     title: "MY BACHELOR THESIS",
     description:
       "Evaluation of compatibility between two libraries implementing PROV-DM (ProvToolbox, Prov Python).",
-    technologies: ["Python", "Java", "C#", "ASP.NET", "Maven", "docker"],
+    technologies: ["Python", "Java", "C#", "ASP.NET Core", "Maven", "docker"],
     highlight:
       "Won the Dean's Award, presented at Extended Semantic Web Conference 2024",
     link: {
