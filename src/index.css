@@ -13,6 +13,28 @@
   --text-title: clamp(1rem, 16vw, 24rem);
   --text-title--line-height: 1.1;
   --text-title--letter-spacing: -0.02em;
+
+  /* A quick shake, like trying a locked door. */
+  --animate-rattle: rattle 0.5s ease-in-out;
+
+  @keyframes rattle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    20% {
+      transform: rotate(-16deg);
+    }
+    40% {
+      transform: rotate(13deg);
+    }
+    60% {
+      transform: rotate(-9deg);
+    }
+    80% {
+      transform: rotate(5deg);
+    }
+  }
 }
 
 @layer base {
