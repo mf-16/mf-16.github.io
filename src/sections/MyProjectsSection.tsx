@@ -1,16 +1,39 @@
-import { Icon } from "../components/Icon";
+import { Icon, type IconName } from "../components/Icon";
 import { Section } from "../components/Section";
 import { TagList } from "../components/TagList";
 import { projects, type Project } from "../data/projects";
 
+const door =
+  // Half a pixel wider, so no gap shows where they meet.
+  "absolute inset-y-0 w-[calc(50%+0.5px)] bg-moss-dark transition-transform duration-300 ease-in-out group-has-[:focus-visible]:translate-x-0 group-[:hover]:translate-x-0 motion-reduce:transition-none";
+
+type DoorsProps = { icon: IconName; text?: string };
+
+/** Two doors that close over the card. They only repeat its last line. */
+const Doors = ({ icon, text }: DoorsProps) => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 overflow-hidden"
+  >
+    <div className={`${door} left-0 -translate-x-full`} />
+    <div className={`${door} right-0 translate-x-full`} />
+    <p className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center text-sm text-balance text-white opacity-0 transition-opacity duration-100 group-has-[:focus-visible]:opacity-100 group-[:hover]:opacity-100 group-[:hover]:delay-200 group-[:hover]:duration-200">
+      <span className="text-xl">
+        <Icon name={icon} />
+      </span>
+      {text}
+    </p>
+  </div>
+);
+
 const ProjectCard = ({ project }: { project: Project }) => {
-  const { title, description, technologies, link } = project;
+  const { title, description, technologies, highlight, note, link } = project;
 
   return (
     <li
-      className={`relative flex flex-col gap-4 rounded border-2 border-white p-5 ${
+      className={`group relative flex flex-col gap-4 rounded border-2 border-white p-5 md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:mx-auto md:max-lg:last:odd:w-[calc((100%-1.5rem)/2)] ${
         link
-          ? "transition duration-200 hover:border-mint hover:shadow-lg motion-safe:hover:-translate-y-1"
+          ? "transition-[scale] duration-150 motion-safe:active:scale-97"
           : ""
       }`}
     >
@@ -31,23 +54,33 @@ const ProjectCard = ({ project }: { project: Project }) => {
       </h3>
       <p className="text-sm">{description}</p>
       <TagList tags={technologies} className="mt-auto pt-2 text-[0.8125rem]" />
+      {highlight && (
+        <p className="text-sm font-bold text-balance text-mint">{highlight}</p>
+      )}
       {link ? (
         <p className="flex items-center gap-2 text-sm text-white">
           <Icon name={link.icon} />
           {link.label}
         </p>
       ) : (
-        <p className="text-sm text-balance">
-          This is a private school project and cannot be shared
+        <p className="flex items-center gap-2 text-sm">
+          <Icon name="lock" />
+          <span className="text-balance">{note}</span>
         </p>
       )}
+      <Doors
+        icon={link ? link.icon : "lock"}
+        text={link ? `open ${link.label}` : note}
+      />
     </li>
   );
 };
 
 export const MyProjectsSection = () => (
   <Section id="projects" title="PROJECTS">
-    <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {/* All rows are as tall as the tallest one, so every card has the same size.
+        With two columns, a card left alone in the last row is centered. */}
+    <ul className="grid auto-rows-fr gap-6 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((project) => (
         <ProjectCard key={project.title} project={project} />
       ))}

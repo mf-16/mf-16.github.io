@@ -40,22 +40,22 @@ export const AboutMeSection = () => (
     {/* Wide enough to hold its own under the big title. */}
     <div className="mx-auto leading-relaxed md:w-[65vw] md:max-w-full">
       <p>
-        Hi :), my name is Matthew and I am a software developer with a Bc. from
-        Masaryk University in{" "}
-        <TextLink href="https://www.fi.muni.cz/admission/bc/programming-and-development.html.cs">
+        Hi :), my name is Matúš and I'm a software developer. I have a Bc. in{" "}
+        <TextLink href="https://www.fi.muni.cz/admission/bc/programming-and-development.html.en">
           Programming and Application Development
-        </TextLink>
-        . Currently, I'm studying{" "}
-        <TextLink href="https://www.fi.muni.cz/admission/mgr/software-engineering.html.cs">
-          Software Systems Design and Development
         </TextLink>{" "}
-        at Masaryk University. I am passionate about open source and a Liverpool
-        FC fan (here is my{" "}
-        <TextLink href="https://fantasy.premierleague.com/entry/7602821/history">
-          FPL
+        from Masaryk University, where I'm now studying{" "}
+        <TextLink href="https://www.fi.muni.cz/admission/mgr/software-engineering.html.en">
+          software engineering
         </TextLink>
-        ). I enjoy sports like football, running, basketball, darts, and I like
-        to listen to music, mainly hip-hop and EDM.
+        , specializing in Software Systems Design and Development. I also teach{" "}
+        <TextLink href="https://is.muni.cz/course/fi/PV179">
+          PV179 System Development in C#/.NET
+        </TextLink>{" "}
+        there. I work mostly with C# and ASP.NET, use Omarchy Linux, and I'm
+        passionate about AI development and open source. I'm also a Liverpool FC
+        fan. In my free time, I play football, basketball, darts and golf, go to
+        the gym, and listen to hip-hop and EDM.
       </p>
       <ul className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-2">
         {contacts.map(({ href, label, icon }) => (

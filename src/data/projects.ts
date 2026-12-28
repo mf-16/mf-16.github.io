@@ -4,26 +4,30 @@ export type Project = {
   title: string;
   description: string;
   technologies: string[];
-  /** Left out for private projects. */
+  /** Something to be proud of, shown at the bottom of the card. */
+  highlight?: string;
+  /** Shown instead of the link when the code is private. */
+  note?: string;
   link?: { href: string; label: string; icon: IconName };
 };
 
 export const projects: Project[] = [
   {
-    title: "HOUSE SCOUT",
+    title: "BBMRI DATA CATALOGUE",
     description:
-      "A Discord bot designed for real estate scouting, enabling users to set custom filters and receive notifications about new properties matching their criteria.",
+      "A set of .NET services that collect data from biobank systems, combine it for each patient and upload it to the BBMRI.cz data catalogue for researchers.",
     technologies: [
       "C#",
-      ".NET Core",
-      "Discord.Net",
+      "ASP.NET Core",
       "EF",
-      "docker",
       "PostgreSQL",
-      "RabbitMQ",
+      "GraphQL",
+      "Quartz",
+      "xUnit",
+      "docker",
     ],
     link: {
-      href: "https://github.com/xforman2/HouseScout",
+      href: "https://github.com/BBMRI-cz/data-catalogue-upload",
       label: "GitHub",
       icon: "github",
     },
@@ -31,8 +35,10 @@ export const projects: Project[] = [
   {
     title: "MY BACHELOR THESIS",
     description:
-      "Evaluation of compatibility between two libraries implementing PROV-DM (ProvToolbox, Prov Python). It was presented at Extended Semantic Web Conference 2024.",
-    technologies: ["Python", "Java", "C#", "ASP.NET", "Maven", "docker"],
+      "Evaluation of compatibility between two libraries implementing PROV-DM (ProvToolbox, Prov Python).",
+    technologies: ["Python", "Java", "C#", "ASP.NET Core", "Maven", "docker"],
+    highlight:
+      "Won the Dean's Award, presented at Extended Semantic Web Conference 2024",
     link: {
       href: "https://is.muni.cz/th/hi60s/?lang=en",
       label: "Thesis",
@@ -40,9 +46,46 @@ export const projects: Project[] = [
     },
   },
   {
+    title: "BOOKHUB",
+    description:
+      "An online bookshop where customers can browse, buy and rate books and keep a wishlist, while admins manage books, users and prices.",
+    technologies: [
+      "C#",
+      "ASP.NET Core",
+      "EF",
+      "PostgreSQL",
+      "Azure",
+      "xUnit",
+      "docker",
+    ],
+    link: {
+      href: "https://github.com/mf-16/pa200-project",
+      label: "GitHub",
+      icon: "github",
+    },
+  },
+  {
+    title: "ATLANTIC COMMAND",
+    description:
+      "A 2D ship game where you collect resources, build your own ship tile by tile and fight enemy ships with cannons, rockets and torpedoes.",
+    technologies: ["C#", ".NET", "Godot"],
+    link: {
+      href: "https://github.com/xforman2/atlantic-command",
+      label: "GitHub",
+      icon: "github",
+    },
+  },
+  {
+    title: "FIGIT",
+    description:
+      "A lightweight version control system inspired by Git, with a command-line tool and a server for cloning, pushing and pulling.",
+    technologies: ["Rust", "Actix Web", "clap", "sled"],
+    note: "This is a private school project and cannot be shared",
+  },
+  {
     title: "MY PORTFOLIO",
     description:
-      "A personal portfolio website showcasing my background, projects, and technical skills, offering a well-rounded view of my professional experience and expertise.",
+      "This website, where I show who I am, what I've worked on and which technologies I know.",
     technologies: [
       "React",
       "Typescript",
@@ -59,39 +102,45 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "LEAGUE MAKER",
+    title: "GRASSROOTS",
     description:
-      "A console application for managing football leagues, allowing users to create leagues, schedule and track matches, record results, generate statistics, and much more.",
-    technologies: ["C#", ".NET Core", "EF", "MSSQL"],
+      "An online football game where you start as a nobody at a small club and climb your way to the top.",
+    technologies: ["C#", "ASP.NET Core", "React", "PostgreSQL"],
+    note: "Early in development, the code is not public yet",
+  },
+  {
+    title: "HOUSE SCOUT",
+    description:
+      "A Discord bot designed for real estate scouting, enabling users to set custom filters and receive notifications about new properties matching their criteria.",
+    technologies: [
+      "C#",
+      ".NET",
+      "Discord.Net",
+      "EF",
+      "docker",
+      "PostgreSQL",
+      "RabbitMQ",
+      "GraphQL",
+    ],
     link: {
-      href: "https://gitlab.fi.muni.cz/xforman3/pv178_project",
-      label: "GitLab",
-      icon: "gitlab",
+      href: "https://github.com/xforman2/HouseScout",
+      label: "GitHub",
+      icon: "github",
     },
   },
   {
-    title: "PROTO REPOSITORY",
+    title: "MY MASTER'S THESIS",
     description:
-      "Repository similar to npmjs.org where .proto files are published.",
+      "A Java tool I am building that turns data from a hospital's sequencing pipeline into standardized provenance records, so researchers can trace where samples and data come from.",
     technologies: [
-      "React",
-      "Typescript",
-      "HTML",
-      "CSS",
-      "Prisma",
-      "Express.js",
-      "Node.js",
-      "nginx",
-      "npm",
-      "Vite",
-      "JWT",
+      "Java",
+      "PostgreSQL",
+      "Maven",
+      "JUnit",
+      "PROV",
+      "ISO 23494",
       "docker",
     ],
-  },
-  {
-    title: "SHARE CAR RIDE",
-    description:
-      "A desktop application designed to track personal rides. It helps monitor fuel expenses, track the number of passengers, and calculate the distance traveled, providing insights into travel habits and costs.",
-    technologies: ["Java", "Swing", "Maven", "H2"],
+    note: "The code is private for now, but it will be public later",
   },
 ];
