@@ -2,6 +2,20 @@
 @import "@fontsource/space-mono/400.css";
 @import "@fontsource/space-mono/700.css";
 
+/* The doors of a project card close on hover and keyboard focus. They stay open
+   on touch screens, which cannot hover. */
+@custom-variant doors-closed {
+  &:is(.group:has(:focus-visible) *) {
+    @slot;
+  }
+
+  @media (hover: hover) {
+    &:is(.group:hover *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --color-moss: #334736;
   --color-moss-dark: #2a3b2d;

@@ -5,7 +5,7 @@ import { projects, type Project } from "../data/projects";
 
 const door =
   // Half a pixel wider, so no gap shows where they meet.
-  "absolute inset-y-0 w-[calc(50%+0.5px)] bg-moss-dark transition-transform duration-300 ease-in-out group-has-[:focus-visible]:translate-x-0 group-[:hover]:translate-x-0 motion-reduce:transition-none";
+  "absolute inset-y-0 w-[calc(50%+0.5px)] bg-moss-dark transition-transform duration-300 ease-in-out doors-closed:translate-x-0 motion-reduce:transition-none";
 
 type DoorsProps = { icon: IconName; text?: string };
 
@@ -17,7 +17,7 @@ const Doors = ({ icon, text }: DoorsProps) => (
   >
     <div className={`${door} left-0 -translate-x-full`} />
     <div className={`${door} right-0 translate-x-full`} />
-    <p className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center text-sm text-balance text-white opacity-0 transition-opacity duration-100 group-has-[:focus-visible]:opacity-100 group-[:hover]:opacity-100 group-[:hover]:delay-200 group-[:hover]:duration-200">
+    <p className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center text-sm text-balance text-white opacity-0 transition-opacity duration-100 doors-closed:opacity-100 doors-closed:delay-200 doors-closed:duration-200">
       <span className="text-xl">
         <Icon name={icon} />
       </span>
