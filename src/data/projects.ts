@@ -37,7 +37,8 @@ export const projects: Project[] = [
     description:
       "Evaluation of compatibility between two libraries implementing PROV-DM (ProvToolbox, Prov Python).",
     technologies: ["Python", "Java", "C#", "ASP.NET", "Maven", "docker"],
-    highlight: "Presented at Extended Semantic Web Conference 2024",
+    highlight:
+      "Won the Dean's Award, presented at Extended Semantic Web Conference 2024",
     link: {
       href: "https://is.muni.cz/th/hi60s/?lang=en",
       label: "Thesis",
