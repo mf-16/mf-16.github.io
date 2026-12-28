@@ -1,5 +1,7 @@
 import type { IconName } from "../components/Icon";
 
+type ProjectLink = { href: string; label: string; icon: IconName };
+
 export type Project = {
   title: string;
   description: string;
@@ -8,7 +10,9 @@ export type Project = {
   highlight?: string;
   /** Shown instead of the link when the code is private. */
   note?: string;
-  link?: { href: string; label: string; icon: IconName };
+  link?: ProjectLink;
+  /** A second link, shown on the closed doors of the card. */
+  extraLink?: ProjectLink;
 };
 
 export const projects: Project[] = [
@@ -42,6 +46,11 @@ export const projects: Project[] = [
     link: {
       href: "https://is.muni.cz/th/hi60s/?lang=en",
       label: "Thesis",
+      icon: "article",
+    },
+    extraLink: {
+      href: "https://doi.org/10.1007/978-3-031-78952-6_54",
+      label: "Paper",
       icon: "article",
     },
   },

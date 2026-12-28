@@ -7,6 +7,10 @@ const door =
   // Half a pixel wider, so no gap shows where they meet.
   "absolute inset-y-0 w-[calc(50%+0.5px)] bg-moss-dark transition-transform duration-300 ease-in-out doors-closed:translate-x-0 motion-reduce:transition-none";
 
+/** Fades in once the doors have closed. */
+const onDoors =
+  "transition-opacity duration-100 doors-closed:opacity-100 doors-closed:delay-200 doors-closed:duration-200";
+
 type DoorsProps = { icon: IconName; text?: string };
 
 /** Two doors that close over the card. They only repeat its last line. */
@@ -17,7 +21,9 @@ const Doors = ({ icon, text }: DoorsProps) => (
   >
     <div className={`${door} left-0 -translate-x-full`} />
     <div className={`${door} right-0 translate-x-full`} />
-    <p className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center text-sm text-balance text-white opacity-0 transition-opacity duration-100 doors-closed:opacity-100 doors-closed:delay-200 doors-closed:duration-200">
+    <p
+      className={`${onDoors} absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center text-sm text-balance text-white opacity-0`}
+    >
       <span className="text-xl">
         <Icon name={icon} />
       </span>
@@ -27,7 +33,8 @@ const Doors = ({ icon, text }: DoorsProps) => (
 );
 
 const ProjectCard = ({ project }: { project: Project }) => {
-  const { title, description, technologies, highlight, note, link } = project;
+  const { title, description, technologies, highlight, note, link, extraLink } =
+    project;
 
   return (
     <li
@@ -58,10 +65,29 @@ const ProjectCard = ({ project }: { project: Project }) => {
         <p className="text-sm font-bold text-balance text-mint">{highlight}</p>
       )}
       {link ? (
-        <p className="flex items-center gap-2 text-sm text-white">
-          <Icon name={link.icon} />
-          {link.label}
-        </p>
+        <div className="flex items-center justify-between text-sm text-white">
+          <p className="flex items-center gap-2">
+            <Icon name={link.icon} />
+            {link.label}
+          </p>
+          {extraLink && (
+            // Shown on top of the closed doors. Touch screens never close them,
+            // so there it is always visible.
+            <p
+              className={`${onDoors} relative z-1 [@media(hover:hover)]:opacity-0`}
+            >
+              <a
+                href={extraLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="-m-3 flex items-center gap-2 p-3 transition-colors hover:text-mint focus-visible:-outline-offset-4"
+              >
+                <Icon name={extraLink.icon} />
+                {extraLink.label}
+              </a>
+            </p>
+          )}
+        </div>
       ) : (
         <p className="flex items-center gap-2 text-sm">
           <Icon name="lock" />
