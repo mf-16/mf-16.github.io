@@ -1,23 +1,39 @@
-import { useState } from "react";
-
-import { Icon } from "../components/Icon";
+import { Icon, type IconName } from "../components/Icon";
 import { Section } from "../components/Section";
 import { TagList } from "../components/TagList";
 import { projects, type Project } from "../data/projects";
 
+const door =
+  // Half a pixel wider, so no gap shows where they meet.
+  "absolute inset-y-0 w-[calc(50%+0.5px)] bg-moss-dark transition-transform duration-300 ease-in-out group-has-[:focus-visible]:translate-x-0 group-[:hover]:translate-x-0 motion-reduce:transition-none";
+
+type DoorsProps = { icon: IconName; text?: string };
+
+/** Two doors that close over the card. They only repeat its last line. */
+const Doors = ({ icon, text }: DoorsProps) => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 overflow-hidden"
+  >
+    <div className={`${door} left-0 -translate-x-full`} />
+    <div className={`${door} right-0 translate-x-full`} />
+    <p className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center text-sm text-balance text-white opacity-0 transition-opacity duration-100 group-has-[:focus-visible]:opacity-100 group-[:hover]:opacity-100 group-[:hover]:delay-200 group-[:hover]:duration-200">
+      <span className="text-xl">
+        <Icon name={icon} />
+      </span>
+      {text}
+    </p>
+  </div>
+);
+
 const ProjectCard = ({ project }: { project: Project }) => {
   const { title, description, technologies, highlight, note, link } = project;
-  const [rattling, setRattling] = useState(false);
-  // The mouse triggers it on hover, a finger on tap.
-  const rattle = link ? undefined : () => setRattling(true);
 
   return (
     <li
-      onMouseEnter={rattle}
-      onClick={rattle}
-      className={`relative flex w-full flex-col gap-4 rounded border-2 border-white p-5 md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] ${
+      className={`group relative flex w-full flex-col gap-4 rounded border-2 border-white p-5 md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] ${
         link
-          ? "transition duration-200 hover:border-mint hover:shadow-lg motion-safe:hover:-translate-y-1"
+          ? "transition-[scale] duration-150 motion-safe:active:scale-97"
           : ""
       }`}
     >
@@ -48,15 +64,14 @@ const ProjectCard = ({ project }: { project: Project }) => {
         </p>
       ) : (
         <p className="flex items-center gap-2 text-sm">
-          <span
-            className={rattling ? "motion-safe:animate-rattle" : ""}
-            onAnimationEnd={() => setRattling(false)}
-          >
-            <Icon name="lock" />
-          </span>
+          <Icon name="lock" />
           <span className="text-balance">{note}</span>
         </p>
       )}
+      <Doors
+        icon={link ? link.icon : "lock"}
+        text={link ? `open ${link.label}` : note}
+      />
     </li>
   );
 };
