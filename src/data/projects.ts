@@ -1,5 +1,7 @@
 import type { IconName } from "../components/Icon";
 
+type ProjectLink = { href: string; label: string; icon: IconName };
+
 export type Project = {
   title: string;
   description: string;
@@ -8,7 +10,9 @@ export type Project = {
   highlight?: string;
   /** Shown instead of the link when the code is private. */
   note?: string;
-  link?: { href: string; label: string; icon: IconName };
+  link?: ProjectLink;
+  /** A second link, shown on the closed doors of the card. */
+  extraLink?: ProjectLink;
 };
 
 export const projects: Project[] = [
@@ -33,15 +37,20 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "MY BACHELOR THESIS",
+    title: "MY BACHELOR'S THESIS",
     description:
       "Evaluation of compatibility between two libraries implementing PROV-DM (ProvToolbox, Prov Python).",
     technologies: ["Python", "Java", "C#", "ASP.NET Core", "Maven", "docker"],
     highlight:
-      "Won the Dean's Award, presented at Extended Semantic Web Conference 2024",
+      "Won the Dean's Award and was presented at the Extended Semantic Web Conference 2024",
     link: {
       href: "https://is.muni.cz/th/hi60s/?lang=en",
       label: "Thesis",
+      icon: "article",
+    },
+    extraLink: {
+      href: "https://doi.org/10.1007/978-3-031-78952-6_54",
+      label: "Paper",
       icon: "article",
     },
   },
@@ -80,7 +89,7 @@ export const projects: Project[] = [
     description:
       "A lightweight version control system inspired by Git, with a command-line tool and a server for cloning, pushing and pulling.",
     technologies: ["Rust", "Actix Web", "clap", "sled"],
-    note: "This is a private school project and cannot be shared",
+    note: "School project, the code cannot be shared",
   },
   {
     title: "MY PORTFOLIO",

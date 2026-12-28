@@ -2,12 +2,36 @@
 @import "@fontsource/space-mono/400.css";
 @import "@fontsource/space-mono/700.css";
 
+/* Shown until Space Mono loads. As wide as Space Mono, so the text does not
+   jump when they swap. */
+@font-face {
+  font-family: "Space Mono Fallback";
+  src:
+    local("Liberation Mono"), local("Courier New"), local("Menlo"),
+    local("Droid Sans Mono");
+  size-adjust: 102%;
+}
+
+/* The doors of a project card close on hover and keyboard focus. They stay open
+   on touch screens, which cannot hover. */
+@custom-variant doors-closed {
+  &:is(.group:has(:focus-visible) *) {
+    @slot;
+  }
+
+  @media (hover: hover) {
+    &:is(.group:hover *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --color-moss: #334736;
   --color-moss-dark: #2a3b2d;
   --color-mint: #a5d8cb;
 
-  --default-font-family: "Space Mono", monospace;
+  --default-font-family: "Space Mono", "Space Mono Fallback", monospace;
 
   /* The big section titles scale with the screen, not with the content. */
   --text-title: clamp(1rem, 16vw, 24rem);

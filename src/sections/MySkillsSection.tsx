@@ -19,9 +19,11 @@ const skills = [
   {
     category: "BACK END",
     items: [
+      ".NET",
       "ASP.NET Core",
-      "Entity Framework",
+      "EF",
       "Spring Boot",
+      "Maven",
       "Flask",
       "REST API",
       "GraphQL",

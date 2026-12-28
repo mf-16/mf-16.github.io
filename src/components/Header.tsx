@@ -4,18 +4,21 @@ const links = [
   { href: "#skills", label: "Skills" },
 ];
 
-const linkStyle = "flex items-center hover:text-mint transition-colors";
+const linkStyle = "flex items-center py-0.5 hover:text-mint transition-colors";
 
 export const Header = () => (
-  <header className="sticky top-0 z-10 h-14 border-b border-white/20 bg-moss">
+  <header className="sticky top-0 z-10 flex min-h-14 border-b border-white/20 bg-moss">
     <nav
       aria-label="Main"
-      className="mx-auto flex h-full max-w-6xl justify-between px-5 text-sm sm:text-base"
+      className="mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-x-4 px-5 text-sm sm:text-base"
     >
-      <a href="#about" className={`${linkStyle} font-bold text-white`}>
+      <a
+        href="#about"
+        className={`${linkStyle} font-bold whitespace-nowrap text-white`}
+      >
         mf-16
       </a>
-      <ul className="flex gap-4 sm:gap-8">
+      <ul className="flex flex-wrap gap-x-4 sm:gap-x-8">
         {links.map(({ href, label }) => (
           <li key={href} className="flex">
             <a href={href} className={linkStyle}>
