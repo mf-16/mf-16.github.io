@@ -52,10 +52,10 @@ export const AboutMeSection = () => (
         <TextLink href="https://is.muni.cz/course/fi/PV179">
           PV179 System Development in C#/.NET
         </TextLink>{" "}
-        there. I work mostly with C# and ASP.NET, use Omarchy Linux, and I'm
-        passionate about AI development and open source. I'm also a Liverpool FC
-        fan. In my free time, I play football, basketball, darts and golf, go to
-        the gym, and listen to hip-hop and EDM.
+        there. I work mostly with C# and ASP.NET Core, use Omarchy Linux, and
+        I'm passionate about AI development and open source. I'm also a
+        Liverpool FC fan. In my free time, I play football, basketball, darts
+        and golf, go to the gym, and listen to hip-hop and EDM.
       </p>
       <ul className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-2">
         {contacts.map(({ href, label, icon }) => (

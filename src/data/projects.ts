@@ -33,12 +33,12 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "MY BACHELOR THESIS",
+    title: "MY BACHELOR'S THESIS",
     description:
       "Evaluation of compatibility between two libraries implementing PROV-DM (ProvToolbox, Prov Python).",
     technologies: ["Python", "Java", "C#", "ASP.NET Core", "Maven", "docker"],
     highlight:
-      "Won the Dean's Award, presented at Extended Semantic Web Conference 2024",
+      "Won the Dean's Award and was presented at the Extended Semantic Web Conference 2024",
     link: {
       href: "https://is.muni.cz/th/hi60s/?lang=en",
       label: "Thesis",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     description:
       "A lightweight version control system inspired by Git, with a command-line tool and a server for cloning, pushing and pulling.",
     technologies: ["Rust", "Actix Web", "clap", "sled"],
-    note: "This is a private school project and cannot be shared",
+    note: "School project, the code cannot be shared",
   },
   {
     title: "MY PORTFOLIO",
