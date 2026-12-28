@@ -85,7 +85,7 @@ export const projects: Project[] = [
   {
     title: "MY PORTFOLIO",
     description:
-      "A personal portfolio website showcasing my background, projects, and technical skills, offering a well-rounded view of my professional experience and expertise.",
+      "This website, where I show who I am, what I've worked on and which technologies I know.",
     technologies: [
       "React",
       "Typescript",
@@ -114,12 +114,13 @@ export const projects: Project[] = [
       "A Discord bot designed for real estate scouting, enabling users to set custom filters and receive notifications about new properties matching their criteria.",
     technologies: [
       "C#",
-      ".NET Core",
+      ".NET",
       "Discord.Net",
       "EF",
       "docker",
       "PostgreSQL",
       "RabbitMQ",
+      "GraphQL",
     ],
     link: {
       href: "https://github.com/xforman2/HouseScout",
