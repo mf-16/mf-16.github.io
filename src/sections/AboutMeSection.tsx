@@ -57,15 +57,18 @@ export const AboutMeSection = () => (
         Liverpool FC fan. In my free time, I play football, basketball, darts
         and golf, go to the gym, and listen to hip-hop and EDM.
       </p>
-      <ul className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-2">
+      {/* On phones one even row with the icons above the labels. */}
+      <ul className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-2 max-sm:gap-x-0">
         {contacts.map(({ href, label, icon }) => (
-          <li key={href}>
+          <li key={href} className="max-sm:flex-1">
             <a
               href={href}
               {...newTab(href)}
-              className="flex items-center gap-2 py-2 text-white transition-colors hover:text-mint"
+              className="flex items-center gap-2 py-2 text-white transition-colors hover:text-mint max-sm:flex-col max-sm:text-sm"
             >
-              <Icon name={icon} />
+              <span className="max-sm:text-lg">
+                <Icon name={icon} />
+              </span>
               {label}
             </a>
           </li>
