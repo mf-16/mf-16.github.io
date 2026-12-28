@@ -33,11 +33,16 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "FIGIT",
+    title: "MY BACHELOR THESIS",
     description:
-      "A lightweight version control system inspired by Git, with a command-line tool and a server for cloning, pushing and pulling.",
-    technologies: ["Rust", "Actix Web", "clap", "sled"],
-    note: "This is a private school project and cannot be shared",
+      "Evaluation of compatibility between two libraries implementing PROV-DM (ProvToolbox, Prov Python).",
+    technologies: ["Python", "Java", "C#", "ASP.NET", "Maven", "docker"],
+    highlight: "Presented at Extended Semantic Web Conference 2024",
+    link: {
+      href: "https://is.muni.cz/th/hi60s/?lang=en",
+      label: "Thesis",
+      icon: "article",
+    },
   },
   {
     title: "BOOKHUB",
@@ -59,18 +64,6 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "MY BACHELOR THESIS",
-    description:
-      "Evaluation of compatibility between two libraries implementing PROV-DM (ProvToolbox, Prov Python).",
-    technologies: ["Python", "Java", "C#", "ASP.NET", "Maven", "docker"],
-    highlight: "Presented at Extended Semantic Web Conference 2024",
-    link: {
-      href: "https://is.muni.cz/th/hi60s/?lang=en",
-      label: "Thesis",
-      icon: "article",
-    },
-  },
-  {
     title: "ATLANTIC COMMAND",
     description:
       "A 2D ship game where you collect resources, build your own ship tile by tile and fight enemy ships with cannons, rockets and torpedoes.",
@@ -80,6 +73,39 @@ export const projects: Project[] = [
       label: "GitHub",
       icon: "github",
     },
+  },
+  {
+    title: "FIGIT",
+    description:
+      "A lightweight version control system inspired by Git, with a command-line tool and a server for cloning, pushing and pulling.",
+    technologies: ["Rust", "Actix Web", "clap", "sled"],
+    note: "This is a private school project and cannot be shared",
+  },
+  {
+    title: "MY PORTFOLIO",
+    description:
+      "A personal portfolio website showcasing my background, projects, and technical skills, offering a well-rounded view of my professional experience and expertise.",
+    technologies: [
+      "React",
+      "Typescript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "npm",
+      "Vite",
+    ],
+    link: {
+      href: "https://github.com/mf-16/mf-16.github.io",
+      label: "GitHub",
+      icon: "github",
+    },
+  },
+  {
+    title: "GRASSROOTS",
+    description:
+      "An online football game where you start as a nobody at a small club and climb your way to the top.",
+    technologies: ["Game design", "Claude Code"],
+    note: "Early in development, the code is not public yet",
   },
   {
     title: "HOUSE SCOUT",
@@ -101,13 +127,6 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "GRASSROOTS",
-    description:
-      "An online football game where you start as a nobody at a small club and climb your way to the top.",
-    technologies: ["Game design", "Claude Code"],
-    note: "Early in development, the code is not public yet",
-  },
-  {
     title: "MY MASTER'S THESIS",
     description:
       "A Java tool I am building that turns data from a hospital's sequencing pipeline into standardized provenance records, so researchers can trace where samples and data come from.",
@@ -121,24 +140,5 @@ export const projects: Project[] = [
       "docker",
     ],
     note: "The code is private for now, but it will be public later",
-  },
-  {
-    title: "MY PORTFOLIO",
-    description:
-      "A personal portfolio website showcasing my background, projects, and technical skills, offering a well-rounded view of my professional experience and expertise.",
-    technologies: [
-      "React",
-      "Typescript",
-      "HTML",
-      "CSS",
-      "Tailwind CSS",
-      "npm",
-      "Vite",
-    ],
-    link: {
-      href: "https://github.com/mf-16/mf-16.github.io",
-      label: "GitHub",
-      icon: "github",
-    },
   },
 ];
