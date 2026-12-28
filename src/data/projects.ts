@@ -105,7 +105,7 @@ export const projects: Project[] = [
     title: "GRASSROOTS",
     description:
       "An online football game where you start as a nobody at a small club and climb your way to the top.",
-    technologies: ["Game design", "Claude Code"],
+    technologies: ["Game design", "Claude Code", "C#", "React"],
     note: "Early in development, the code is not public yet",
   },
   {
