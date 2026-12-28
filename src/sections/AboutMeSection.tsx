@@ -42,20 +42,22 @@ export const AboutMeSection = () => (
       <p>
         Hi :), my name is Matthew and I am a software developer with a Bc. from
         Masaryk University in{" "}
-        <TextLink href="https://www.fi.muni.cz/admission/bc/programming-and-development.html.cs">
+        <TextLink href="https://www.fi.muni.cz/admission/bc/programming-and-development.html.en">
           Programming and Application Development
         </TextLink>
         . Currently, I'm studying{" "}
-        <TextLink href="https://www.fi.muni.cz/admission/mgr/software-engineering.html.cs">
-          Software Systems Design and Development
+        <TextLink href="https://www.fi.muni.cz/admission/mgr/software-engineering.html.en">
+          software engineering
         </TextLink>{" "}
-        at Masaryk University. I am passionate about open source and a Liverpool
-        FC fan (here is my{" "}
-        <TextLink href="https://fantasy.premierleague.com/entry/7602821/history">
-          FPL
-        </TextLink>
-        ). I enjoy sports like football, running, basketball, darts, and I like
-        to listen to music, mainly hip-hop and EDM.
+        at Masaryk University, specializing in Software Systems Design and
+        Development, and I also teach{" "}
+        <TextLink href="https://is.muni.cz/course/fi/PV179">
+          PV179 System Development in C#/.NET
+        </TextLink>{" "}
+        there. C# is my main language, mostly with ASP.NET, and I use Omarchy
+        Linux. I am passionate about AI development and open source. I'm also a
+        Liverpool FC fan, I enjoy football, basketball, darts and golf, and I
+        like to listen to music, mainly hip-hop and EDM.
       </p>
       <ul className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-2">
         {contacts.map(({ href, label, icon }) => (
