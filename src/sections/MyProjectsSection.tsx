@@ -31,7 +31,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
   return (
     <li
-      className={`group relative flex w-full flex-col gap-4 rounded border-2 border-white p-5 md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] ${
+      className={`group relative flex flex-col gap-4 rounded border-2 border-white p-5 md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:mx-auto md:max-lg:last:odd:w-[calc((100%-1.5rem)/2)] ${
         link
           ? "transition-[scale] duration-150 motion-safe:active:scale-97"
           : ""
@@ -78,8 +78,9 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
 export const MyProjectsSection = () => (
   <Section id="projects" title="PROJECTS">
-    {/* Flex instead of grid, so a last row that is not full is centered. */}
-    <ul className="flex flex-wrap justify-center gap-6">
+    {/* All rows are as tall as the tallest one, so every card has the same size.
+        With two columns, a card left alone in the last row is centered. */}
+    <ul className="grid auto-rows-fr gap-6 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((project) => (
         <ProjectCard key={project.title} project={project} />
       ))}
