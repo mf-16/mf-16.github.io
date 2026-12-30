@@ -17,7 +17,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "BBMRI DATA CATALOGUE",
+    title: "BBMRI DATA CATALOGUE UPLOADER",
     description:
       "A set of .NET services that collect data from biobank systems, combine it for each patient and upload it to the BBMRI.cz data catalogue for researchers.",
     technologies: [
@@ -62,6 +62,7 @@ export const projects: Project[] = [
       "C#",
       "ASP.NET Core",
       "EF",
+      "SQL Server",
       "PostgreSQL",
       "Azure",
       "xUnit",
